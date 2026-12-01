@@ -2,6 +2,12 @@
 
 Helps Pitt students, faculty, and visitors see where legal parking is available in Oakland before they arrive.
 
+## Implemented Features
+
+1. Viewing Available Parking - The user can view vacant parking spots on the map, including the ability to choose popular buildings on campus for the map to center on.
+2. Manual Refresh - The user can manually refresh their brower, re-fetching vacancy API data to ensure data recency.
+3. Automatic Refresh - If the user doesn't manually refresh within five minutes, the system automatically re-fetches vacancy API data to ensure data recency.
+
 ## Tech Stack
 
 | Layer | Technology | Justification |
@@ -28,30 +34,9 @@ Helps Pitt students, faculty, and visitors see where legal parking is available 
 
 ## How to Run
 
-**Prerequisites:** Python 3.10 or newer (`python3 --version`), Git.
+Click on the following link (system might need a minute at first due to cold starts): https://oakland-parking-app-1.onrender.com
 
-```bash
-git clone https://github.com/siddh1709/oakland-parking-app.git
-cd oakland-parking-app/server
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env               # Windows: copy .env.example .env
-python run.py
-```
 
-**Check that it works:**
-(Opening `http://localhost:3001/` shows "Not Found" because the server has no UI yet.)
-
-1. `http://localhost:3001/health` returns `{"status":"ok"}`.
-2. `http://localhost:3001/api/search?lat=40.4444&lng=-79.9533&radius=1` returns `count: 3`.
-3. The same URL with `radius=6` returns an error (constraint C1).
-
-## Status
-
-**Works:** server starts, `/health`, search endpoint on mock data, radius validation (C1).
-
-**Not yet:** client/UI, database, offline cache and auto-refresh, filters, favorites, feedback, third-party booking, real vacancy data source, legality check (C2).
 
 ## Team skeleton verification
 
